@@ -1,0 +1,262 @@
+{
+  "strategy": "llm",
+  "start": "balanced",
+  "winner": "stronger",
+  "budget": 3,
+  "initial": {
+    "balanced_accuracy": 0.4065656565656565,
+    "macro_f1": 0.40442336531117384,
+    "avg_calls": 2.25,
+    "objective": 0.3940656565656565
+  },
+  "final": {
+    "balanced_accuracy": 0.4318181818181818,
+    "macro_f1": 0.42714813353053355,
+    "avg_calls": 2.404040404040404,
+    "objective": 0.4177777777777778
+  },
+  "trials": [
+    {
+      "index": 1,
+      "from": "balanced",
+      "candidate": "verify",
+      "reason": "Qwen/Qwen2.5-Math-1.5B 根据验证摘要，在有效选项中选择了 E。",
+      "adopted": true,
+      "before": {
+        "balanced_accuracy": 0.4065656565656565,
+        "macro_f1": 0.40442336531117384,
+        "avg_calls": 2.25,
+        "objective": 0.3940656565656565
+      },
+      "after": {
+        "balanced_accuracy": 0.4318181818181818,
+        "macro_f1": 0.42813039383155166,
+        "avg_calls": 2.6363636363636362,
+        "objective": 0.41545454545454547
+      },
+      "diagnosis_before": {
+        "weakest": "claude-fable-5",
+        "weakest_recall": 0.13636363636363635,
+        "confused_pairs": [
+          {
+            "actual": "gemini-3.8-flash",
+            "predicted": "gemini-3.7-flash",
+            "count": 8
+          },
+          {
+            "actual": "gemini-3.7-flash",
+            "predicted": "gemini-3.8-flash",
+            "count": 7
+          },
+          {
+            "actual": "claude-fable-5",
+            "predicted": "glm-5.3-flash",
+            "count": 5
+          },
+          {
+            "actual": "gemini-3.6-flash",
+            "predicted": "gemini-3.8-flash",
+            "count": 5
+          },
+          {
+            "actual": "gemini-3.7-flash",
+            "predicted": "gemini-3.6-flash",
+            "count": 5
+          }
+        ],
+        "errors": 235,
+        "early_errors": 56,
+        "recoverable_by_strong": 19,
+        "recoverable_by_retrieval": 37,
+        "extra_calls_same_as_light": 78
+      }
+    },
+    {
+      "index": 2,
+      "from": "verify",
+      "candidate": "deep",
+      "reason": "Qwen/Qwen2.5-Math-1.5B 根据验证摘要，在有效选项中选择了 E。",
+      "adopted": false,
+      "before": {
+        "balanced_accuracy": 0.4318181818181818,
+        "macro_f1": 0.42813039383155166,
+        "avg_calls": 2.6363636363636362,
+        "objective": 0.41545454545454547
+      },
+      "after": {
+        "balanced_accuracy": 0.4292929292929293,
+        "macro_f1": 0.4253831749297174,
+        "avg_calls": 2.409090909090909,
+        "objective": 0.4152020202020202
+      },
+      "diagnosis_before": {
+        "weakest": "claude-fable-5",
+        "weakest_recall": 0.13636363636363635,
+        "confused_pairs": [
+          {
+            "actual": "gemini-3.7-flash",
+            "predicted": "gemini-3.8-flash",
+            "count": 8
+          },
+          {
+            "actual": "gemini-3.8-flash",
+            "predicted": "gemini-3.7-flash",
+            "count": 6
+          },
+          {
+            "actual": "claude-fable-5",
+            "predicted": "glm-5.3-flash",
+            "count": 5
+          },
+          {
+            "actual": "glm-5.3",
+            "predicted": "glm-5.3-flash",
+            "count": 5
+          },
+          {
+            "actual": "glm-5.3-flash",
+            "predicted": "glm-5.3",
+            "count": 5
+          }
+        ],
+        "errors": 225,
+        "early_errors": 9,
+        "recoverable_by_strong": 3,
+        "recoverable_by_retrieval": 32,
+        "extra_calls_same_as_light": 112
+      }
+    },
+    {
+      "index": 3,
+      "from": "verify",
+      "candidate": "stronger",
+      "reason": "Qwen/Qwen2.5-Math-1.5B 根据验证摘要，在有效选项中选择了 D。",
+      "adopted": true,
+      "before": {
+        "balanced_accuracy": 0.4318181818181818,
+        "macro_f1": 0.42813039383155166,
+        "avg_calls": 2.6363636363636362,
+        "objective": 0.41545454545454547
+      },
+      "after": {
+        "balanced_accuracy": 0.4318181818181818,
+        "macro_f1": 0.42714813353053355,
+        "avg_calls": 2.404040404040404,
+        "objective": 0.4177777777777778
+      },
+      "diagnosis_before": {
+        "weakest": "claude-fable-5",
+        "weakest_recall": 0.13636363636363635,
+        "confused_pairs": [
+          {
+            "actual": "gemini-3.7-flash",
+            "predicted": "gemini-3.8-flash",
+            "count": 8
+          },
+          {
+            "actual": "gemini-3.8-flash",
+            "predicted": "gemini-3.7-flash",
+            "count": 6
+          },
+          {
+            "actual": "claude-fable-5",
+            "predicted": "glm-5.3-flash",
+            "count": 5
+          },
+          {
+            "actual": "glm-5.3",
+            "predicted": "glm-5.3-flash",
+            "count": 5
+          },
+          {
+            "actual": "glm-5.3-flash",
+            "predicted": "glm-5.3",
+            "count": 5
+          }
+        ],
+        "errors": 225,
+        "early_errors": 9,
+        "recoverable_by_strong": 3,
+        "recoverable_by_retrieval": 32,
+        "extra_calls_same_as_light": 112
+      }
+    }
+  ],
+  "initial_diagnosis": {
+    "weakest": "claude-fable-5",
+    "weakest_recall": 0.13636363636363635,
+    "confused_pairs": [
+      {
+        "actual": "gemini-3.8-flash",
+        "predicted": "gemini-3.7-flash",
+        "count": 8
+      },
+      {
+        "actual": "gemini-3.7-flash",
+        "predicted": "gemini-3.8-flash",
+        "count": 7
+      },
+      {
+        "actual": "claude-fable-5",
+        "predicted": "glm-5.3-flash",
+        "count": 5
+      },
+      {
+        "actual": "gemini-3.6-flash",
+        "predicted": "gemini-3.8-flash",
+        "count": 5
+      },
+      {
+        "actual": "gemini-3.7-flash",
+        "predicted": "gemini-3.6-flash",
+        "count": 5
+      }
+    ],
+    "errors": 235,
+    "early_errors": 56,
+    "recoverable_by_strong": 19,
+    "recoverable_by_retrieval": 37,
+    "extra_calls_same_as_light": 78
+  },
+  "final_diagnosis": {
+    "weakest": "claude-fable-5",
+    "weakest_recall": 0.13636363636363635,
+    "confused_pairs": [
+      {
+        "actual": "gemini-3.7-flash",
+        "predicted": "gemini-3.8-flash",
+        "count": 8
+      },
+      {
+        "actual": "gemini-3.8-flash",
+        "predicted": "gemini-3.7-flash",
+        "count": 6
+      },
+      {
+        "actual": "glm-5.3-flash",
+        "predicted": "glm-5.3",
+        "count": 6
+      },
+      {
+        "actual": "gpt-5.6-sol",
+        "predicted": "gpt-5.6-luna",
+        "count": 6
+      },
+      {
+        "actual": "gpt-5.6-terra",
+        "predicted": "gpt-5.6-sol",
+        "count": 6
+      }
+    ],
+    "errors": 225,
+    "early_errors": 12,
+    "recoverable_by_strong": 1,
+    "recoverable_by_retrieval": 32,
+    "extra_calls_same_as_light": 104
+  },
+  "unique_trials": 3,
+  "release": "117bac6ee47f",
+  "planner_model": "Qwen/Qwen2.5-Math-1.5B",
+  "device": "NVIDIA H100 80GB HBM3",
+  "slurm_job": "915837"
+}

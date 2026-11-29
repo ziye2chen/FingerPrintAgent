@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f3d" />
+    <title>FingerprintAgent · 文本归因工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#attribution" aria-label="FingerprintAgent 首页"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Fingerprint<span
+            >Agent</span
+          ></a
+        >
+        <nav aria-label="工作区">
+          <a href="#attribution" data-tab="attribution">文本归因</a
+          ><a href="#research" data-tab="research">研究实验</a
+          ><a href="#evaluation" data-tab="evaluation">评测报告</a>
+        </nav>
+        <button class="plain methods-open" id="methods-open">
+          数据与方法 <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="error" class="notice error" role="alert" hidden></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="dataset-name"><i></i> Name That LLM</div>
+          <h1 id="hero-title">文本来源归因</h1>
+          <p id="hero-desc">输入一段英文模型输出，查看来源预测、相似样本与工具调用过程。</p>
+          <div class="hero-meta" id="hero-meta">正在载入本地模型…</div>
+        </div>
+        <div class="contour" aria-hidden="true">
+          <canvas id="contour"></canvas><span id="contour-caption"></span>
+        </div>
+      </section>
+
+      <section id="attribution" class="page">
+        <div class="pair">
+          <article class="panel input-panel">
+            <div class="panel-head">
+              <h2>输入段落</h2>
+              <select id="sample" aria-label="选择示例段落">
+                <option value="">自定义文本</option>
+              </select>
+            </div>
+            <label class="sr" for="passage">英文待归因段落</label>
+            <textarea
+              id="passage"
+              lang="en"
+              maxlength="16000"
+              placeholder="在此粘贴英文段落，或选取一个开发集示例…"
+              spellcheck="false"
+            ></textarea>
+            <div class="editor-foot">
+              <span id="word-count" class="mono">0 词</span
+              ><button id="answer" class="plain" hidden>查看示例标签</button>
+            </div>
+            <div class="controls">
+              <label
+                >调用策略<select id="variant">
+                  <option value="adaptive">自适应</option>
+                  <option value="fixed">固定顺序</option>
+                  <option value="light">仅轻量分类</option>
+                  <option value="strong">仅增强分类</option>
+                </select></label
+              >
+              <label
+                >工具预算<select id="tool-budget">
+                  <option value="1">1 次</option>
+                  <option value="2">2 次</option>
+                  <option value="3" selected>3 次</option>
+                </select></label
+              >
+              <button class="primary" id="run-attribute">
+                开始归因 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="input-note" class="fine" role="status"></p>
+          </article>
+          <article class="panel result-panel" aria-live="polite">
+            <div class="panel-head">
+              <h2>预测来源</h2>
+              <span id="result-state" class="tag neutral">等待读取</span>
+            </div>
+            <div id="prediction"><p class="empty">运行归因后，此处将显示候选来源与相对得分。</p></div>
+          </article>
+        </div>
+        <div class="pair secondary">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>决策轨迹</h2>
+              <span class="quiet" id="trace-count"></span>
+            </div>
+            <div id="trace"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>检索证据</h2>
+              <span class="quiet" id="evidence-count"></span>
+            </div>
+            <div id="evidence"></div>
+          </article>
+        </div>
+        <details class="panel history">
+          <summary>最近归因记录</summary>
+          <div id="history-attribution"></div>
+        </details>
+      </section>
+
+      <section id="research" class="page" hidden>
+        <div class="research-layout">
+          <article class="panel">
+            <div class="panel-head"><h2>运行研究实验</h2></div>
+            <p class="context">从开发集错误出发，试验停止门槛、工具顺序或证据权重。</p>
+            <div class="stack">
+              <label
+                >选择实验的方式<select id="research-strategy">
+                  <option value="guided">验证反馈驱动</option>
+                  <option value="fixed">预定义顺序</option>
+                  <option value="no_memory">消融实验 · 关闭试验去重</option>
+                </select></label
+              >
+              <label
+                >起始配置<select id="research-start">
+                  <option value="balanced">均衡策略</option>
+                  <option value="active">当前部署策略</option>
+                </select></label
+              >
+              <label
+                >实验预算<select id="research-budget">
+                  <option value="1">1 轮</option>
+                  <option value="2">2 轮</option>
+                  <option value="3" selected>3 轮</option>
+                  <option value="4">4 轮</option>
+                  <option value="5">5 轮</option>
+                  <option value="6">6 轮</option>
+                </select></label
+              >
+              <button class="primary" id="run-research">
+                运行实验 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="fine" id="active-policy"></p>
+          </article>
+          <article class="panel" aria-live="polite">
+            <div class="panel-head">
+              <h2>实验记录</h2>
+              <span id="research-source" class="tag"></span>
+            </div>
+            <div id="research-result"></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>相同预算下的策略比较</h2>
+            <span class="quiet" id="research-compare-caption"></span>
+          </div>
+          <div class="scroll" id="research-comparison"></div>
+        </article>
+        <details class="panel history">
+          <summary>本机研究记录</summary>
+          <div id="history-research"></div>
+        </details>
+      </section>
+
+      <section id="evaluation" class="page" hidden>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>留出集成绩</h2>
+            <label class="inline-label"
+              >查看配置
+              <select id="eval-variant"></select
+            ></label>
+          </div>
+          <div class="metrics" id="eval-metrics"></div>
+          <p class="fine" id="eval-protocol"></p>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>基线与消融对照</h2></div>
+          <div class="scroll" id="eval-table"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>混淆矩阵与各类召回率</h2></div>
+          <p class="fine">行是真实来源，列是预测来源。格内为段落数，行末为该模型的召回率。</p>
+          <div class="scroll" id="matrix"></div>
+          <div id="confusion-note" class="note"></div>
+        </article>
+      </section>
+    </main>
+    <footer><span>FingerprintAgent</span><span id="release-footer"></span></footer>
+    <dialog id="methods">
+      <div class="panel-head">
+        <h2>数据与方法</h2>
+        <button class="plain close" id="close-methods" aria-label="关闭数据与方法">×</button>
+      </div>
+      <div id="method-body"></div>
+    </dialog>
+  </body>
+</html>

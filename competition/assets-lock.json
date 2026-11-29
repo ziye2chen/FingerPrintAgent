@@ -1,0 +1,21 @@
+{
+  "public_assets": {
+    "document-deberta-07nov__document-deberta-07nov__external-epoch2-official.npz": "4855bfbea7473c39952d454952d897056462d96c2e4b6eb6980c4d3369ff6bcb",
+    "document-modernbert-07nov__document-modernbert-07nov__external-epoch2-official.npz": "2d5ec87ce98d3a0b1401e28c32d340c4ee5095b3f4764abd1cef034100956573",
+    "document-svc-07nov__document-svc-07nov__external-only-official.npz": "3f25f7b92cb8e0042536b73c267bc1f2dd459e9141d86d88a1ca383159cd62d7",
+    "name-that-llm-artifacts__ntl-oof-validation-cache__diverse_oof.npz": "3db2ada2d57e074ad7507361896a2e976e8a0586f7a89f549e404b3ca4aa455f",
+    "ntl-native-q8-multidepth-fivefold-0679__manifest.json": "051f8a1049366c806405324aba219102925e19cb339dd4822f6180cc32a93853",
+    "ntl-native-q8-multidepth-fivefold-0679__oof_reference.npz": "e76067d20c23f5661ee99098049304b63a718c51068977670eb461e1e245d872",
+    "ntl-native-wemm4-fivefold-0679__manifest.json": "5e072972ba17ed82dd43aaf5420ddb1b592bd6ef6c8d145693df64cc6a6821c5",
+    "ntl-native-wemm4-fivefold-0679__oof_reference.npz": "ff0471174af97f27152483a52a23fa1b5240e90858f1e3a93155c0a63d9653ed",
+    "ntl_open_pool.parquet": "fe6ece20e6f9f2fe5fb3c47f2aaa9749394c1056bc688a8eab865e0dc2bb56df",
+    "pb115.zip": "c11487b4dc39691272dad81635b688c9f0a929278deb671c9c60ae5c8a161adf"
+  },
+  "official_train_csv_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "qwen_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "qwen_weights_sha256": {
+    "model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+    "model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+    "model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965"
+  }
+}

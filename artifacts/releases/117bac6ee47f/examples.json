@@ -1,0 +1,38 @@
+[
+  {
+    "id": "014fcc7128fb",
+    "text": "Each time an adult wrestles with a new idea, practices a skill, or revisits a memory with fresh understanding, the brain responds physically: synapses strengthen, weaken, branch, and reorganize. This living architecture is not fixed by age; it remains a workshop of possibility. Patient effort, curiosity, and repetition can turn unfamiliar paths into reliable circuits, proving that growth is not merely a metaphor—it is biology in motion.",
+    "label": "gpt-5.6-terra",
+    "prompt_id": "p106"
+  },
+  {
+    "id": "021df3a2e5c6",
+    "text": "Deep within the ancient cores of primordial galaxies dwell the cosmos’ most fearsome leviathans: supermassive black holes possessing the staggering mass of millions to billions of suns, perpetually distorting spacetime into inescapable gravitational singularities. Bound to these dark abysses, immense reservoirs of infalling interstellar gas, shattered dust clouds, and dismantled stars are violently dragged into a maelstrom of catastrophic proportions, organizing into incandescent accretion disks that churn at near-luminal velocities. Within this relativistic whirlpool, ferocious gravitational compression, violently twisted magnetic dynamos, and profound viscous friction relentlessly tear atomic structures apart, heating the dense swirling plasma to hundreds of millions of degrees. As the starved central singularity continuously gorges upon this doomed stellar banquet, the frenzied disk converts pure gravitational potential energy into electromagnetic fury with terrifying, peerless efficiency. Collimated relativistic jets of ultra-dense particle beams blast outward along the rotational axes, puncturing intergalactic space across millions of light-years, while the disk unleashes a blinding deluge of high-energy photons that spans the entire spectrum from radio waves to hard gamma rays. This supreme cataclysm defines the quasar, an astrophysical furnace whose compact core, scarcely wider than our planetary solar system, effortlessly outshines the combined radiant glow of hundreds of billions of mature stars blazing throughout the surrounding parent galaxy. Shining triumphantly across billions of light-years of expanding spacetime, these immortal beacons pierce the primordial cosmic dark, serving as awe-inspiring testaments to gravity’s absolute supremacy while forever sculpting and reshaping their host environments through colossal winds and unstoppable thermal feedback.",
+    "label": "gemini-3.7-flash",
+    "prompt_id": "p134"
+  },
+  {
+    "id": "022da1d10419",
+    "text": "Rawls’ veil of ignorance asks us to build institutions as strangers to our own future: unaware whether we will inherit wealth or want, vigor or disability. Justice then becomes neither charity nor gamble, but prudent solidarity—the rules we would choose when every vulnerable life might be our own.",
+    "label": "gpt-5.6-terra",
+    "prompt_id": "p051"
+  },
+  {
+    "id": "0324d70bc185",
+    "text": "At the Hilbert Hotel, every one of infinite rooms hums with a guest, yet the manager beams: simply shift each occupant from room n to room n+1, and room one springs open, welcoming infinity's newest weary traveler with tidy, impossible hospitality.",
+    "label": "claude-sonnet-5",
+    "prompt_id": "p141"
+  },
+  {
+    "id": "03a7d199d137",
+    "text": "Across the velvet abyss, ascending civilizations transcend the humble cradle of their birth to claim the architecture of the cosmos. First arise the planetary masters, who tame seismic tempests and orchestrate their homeworld's volcanic fury into a unified pulse of clean planetary power. Yet their ambitions quickly eclipse the atmosphere, giving birth to stellar engineers who enshroud raging suns within Dyson swarms, drinking radiant thermonuclear fire to fuel epochal dreams. Ultimately, reality bends before the galaxy architects, godlike collectives who weave billions of stars into tapestries of computational might, harnessing supermassive black holes as dynamos and sculpting nebulae across the deep void, forever transforming the silent dark into an immortal monument of sovereign, omnipotent intellect.",
+    "label": "gemini-3.8-flash",
+    "prompt_id": "p008"
+  },
+  {
+    "id": "04a9c809ad84",
+    "text": "The evolution of money tells a story of increasing abstraction, charting our profound shift from relying on the tangible to trusting the unseen. Millennia ago, trade was anchored in flesh and earth; weighed cattle and measured grain established wealth through direct physical utility. This heavy burden soon required convenience, birthing minted silver and gold, which distilled value into standard, durable tokens. Yet, even these precious metals tied human potential to the rigid limits of the natural world. As global trade sped up, we shed these metallic anchors entirely, replacing them with paper notes and, eventually, pure data. Today, wealth exists as numbers flickering on LED screens, entirely detached from physical form. This modern system is a profound psychological marvel, backed solely by mutual belief. We transformed money from a vital asset we could hold into a shared illusion we simply agree to trust.",
+    "label": "gemini-3.1-pro-preview",
+    "prompt_id": "p095"
+  }
+]

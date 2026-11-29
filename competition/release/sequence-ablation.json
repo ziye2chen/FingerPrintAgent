@@ -1,0 +1,296 @@
+{
+  "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "reference_v62_source_sha256": "a02398c7d6b5ddcf3c0c8946d9b8326b577de175cd685d69d770083aee69c3cd",
+  "split_seed": 64117,
+  "reference_public_score": 0.73,
+  "candidate_public_score": null,
+  "proxy": "Frozen public OOF and external-only logits plus prompt-split PB115; V62 final decision cell replayed.",
+  "dev_queue": [
+    {
+      "rows": 2159,
+      "prompts": 120,
+      "baseline_ba": 0.7206076875194523,
+      "candidate_ba": 0.7206076875194523,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "alpha": 0.0
+    },
+    {
+      "rows": 2159,
+      "prompts": 120,
+      "baseline_ba": 0.7206076875194523,
+      "candidate_ba": 0.7206076875194523,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "alpha": 0.5
+    },
+    {
+      "rows": 2159,
+      "prompts": 120,
+      "baseline_ba": 0.7206076875194523,
+      "candidate_ba": 0.7206076875194523,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "alpha": 1.0
+    }
+  ],
+  "dev_heads": {
+    "cpu": {
+      "selected": {
+        "features": "cpu",
+        "penalty": 240.0,
+        "strength": 0.0
+      },
+      "ba": 0.7206076875194523,
+      "trials": [
+        {
+          "penalty": 80.0,
+          "strength": 0.35,
+          "ba": 0.7178299097416745,
+          "changed": 69
+        },
+        {
+          "penalty": 80.0,
+          "strength": 0.7,
+          "ba": 0.702540460628696,
+          "changed": 144
+        },
+        {
+          "penalty": 80.0,
+          "strength": 1.0,
+          "ba": 0.6886399004046063,
+          "changed": 200
+        },
+        {
+          "penalty": 240.0,
+          "strength": 0.35,
+          "ba": 0.7178299097416745,
+          "changed": 36
+        },
+        {
+          "penalty": 240.0,
+          "strength": 0.7,
+          "ba": 0.7187558356676004,
+          "changed": 73
+        },
+        {
+          "penalty": 240.0,
+          "strength": 1.0,
+          "ba": 0.7080999066293184,
+          "changed": 114
+        },
+        {
+          "penalty": 720.0,
+          "strength": 0.35,
+          "ba": 0.7206076875194521,
+          "changed": 18
+        },
+        {
+          "penalty": 720.0,
+          "strength": 0.7,
+          "ba": 0.7182928727046375,
+          "changed": 34
+        },
+        {
+          "penalty": 720.0,
+          "strength": 1.0,
+          "ba": 0.7178299097416745,
+          "changed": 48
+        }
+      ]
+    },
+    "qwen": {
+      "selected": {
+        "features": "qwen",
+        "penalty": 240.0,
+        "strength": 0.0
+      },
+      "ba": 0.7206076875194523,
+      "trials": [
+        {
+          "penalty": 80.0,
+          "strength": 0.35,
+          "ba": 0.7164410208527856,
+          "changed": 95
+        },
+        {
+          "penalty": 80.0,
+          "strength": 0.7,
+          "ba": 0.7025404606286959,
+          "changed": 170
+        },
+        {
+          "penalty": 80.0,
+          "strength": 1.0,
+          "ba": 0.6863328664799253,
+          "changed": 229
+        },
+        {
+          "penalty": 240.0,
+          "strength": 0.35,
+          "ba": 0.7187558356676004,
+          "changed": 53
+        },
+        {
+          "penalty": 240.0,
+          "strength": 0.7,
+          "ba": 0.7136632430750078,
+          "changed": 103
+        },
+        {
+          "penalty": 240.0,
+          "strength": 1.0,
+          "ba": 0.7062480547774665,
+          "changed": 144
+        },
+        {
+          "penalty": 720.0,
+          "strength": 0.35,
+          "ba": 0.7173669467787115,
+          "changed": 28
+        },
+        {
+          "penalty": 720.0,
+          "strength": 0.7,
+          "ba": 0.7169039838157486,
+          "changed": 49
+        },
+        {
+          "penalty": 720.0,
+          "strength": 1.0,
+          "ba": 0.7155150949268596,
+          "changed": 74
+        }
+      ]
+    }
+  },
+  "selected": {
+    "features": "cpu",
+    "penalty": 240.0,
+    "strength": 0.0,
+    "queue_alpha": 0.0
+  },
+  "configuration_sha256": "3f7e4d42b99b0eb7a27857109ba3c8babdaf17a4c8ffd79b8270b6280d7d0253",
+  "development": {
+    "rows": 2159,
+    "prompts": 120,
+    "baseline_ba": 0.7206076875194523,
+    "candidate_ba": 0.7206076875194523,
+    "changed": 0,
+    "corrected": 0,
+    "spoiled": 0,
+    "delta_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "development_folds": [
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.7337962962962963,
+      "candidate_ba": 0.7337962962962963,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.7083333333333333,
+      "candidate_ba": 0.7083333333333333,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rows": 431,
+      "prompts": 24,
+      "baseline_ba": 0.7536231884057971,
+      "candidate_ba": 0.7536231884057971,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.6944444444444444,
+      "candidate_ba": 0.6944444444444444,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.712962962962963,
+      "candidate_ba": 0.712962962962963,
+      "changed": 0,
+      "corrected": 0,
+      "spoiled": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "reserved_audit": {
+    "rows": 540,
+    "prompts": 30,
+    "baseline_ba": 0.7166666666666667,
+    "candidate_ba": 0.7166666666666667,
+    "changed": 0,
+    "corrected": 0,
+    "spoiled": 0,
+    "delta_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "queue_only_audit": {
+    "rows": 540,
+    "prompts": 30,
+    "baseline_ba": 0.7166666666666667,
+    "candidate_ba": 0.7166666666666667,
+    "changed": 0,
+    "corrected": 0,
+    "spoiled": 0,
+    "delta_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "routed_audit": 293
+}

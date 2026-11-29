@@ -1,0 +1,32 @@
+{
+  "notebook_sha256": "a01561bb592dc22bc052c623619fd04b2ac4aba5f8c8918a20dfbf4572ec1d2d",
+  "kaggle_inputs_inherited": 47,
+  "preview": {
+    "rows": 3,
+    "eligible": 3,
+    "gpu_rows": 3,
+    "changed": 0,
+    "time_available": true,
+    "visible_preview": true,
+    "config": {
+      "prior_strength": 1.0,
+      "probe_strength": 0.08,
+      "external_share": 1.0
+    }
+  },
+  "audit_final_stage": {
+    "rows": 540,
+    "eligible": 329,
+    "gpu_rows": 329,
+    "changed": 23,
+    "time_available": true,
+    "visible_preview": false,
+    "config": {
+      "prior_strength": 1.0,
+      "probe_strength": 0.08,
+      "external_share": 1.0
+    }
+  },
+  "audit_predictions_equal_validation": true,
+  "kaggle_hidden_rerun": false
+}

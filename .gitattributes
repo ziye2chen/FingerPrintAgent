@@ -1,0 +1,4 @@
+*.slurm text eol=lf
+*.cmd text eol=crlf
+# The release verifier hashes the distributed notebook byte for byte.
+competition/release/FingerprintAgent.ipynb -text

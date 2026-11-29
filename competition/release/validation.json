@@ -1,0 +1,142 @@
+{
+  "reference_v62_source_sha256": "a02398c7d6b5ddcf3c0c8946d9b8326b577de175cd685d69d770083aee69c3cd",
+  "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "reference_public_score": 0.73,
+  "candidate_public_score": null,
+  "split_seed": 64117,
+  "selected": {
+    "prior_strength": 1.0,
+    "probe_strength": 0.08,
+    "external_share": 1.0
+  },
+  "configuration_sha256": "af057547253937683ac8c11a8e25e55f421146621bcad55cf8e0bbe2006b1829",
+  "proxy": "Three public OOF/external stack blends plus fold-trained PB115 likelihoods and the V62 final decision cell. Official train labels only.",
+  "proxy_stack_shares": [
+    0.5,
+    0.35,
+    0.65
+  ],
+  "development_baseline_ba": [
+    0.7206076875194523,
+    0.7261437908496732,
+    0.712266573295985
+  ],
+  "matched_development_deltas": [
+    0.006010737628384666,
+    0.002310924369747891,
+    0.003699813258636886
+  ],
+  "probe_standalone_development_ba": {
+    "official": 0.355166511048864,
+    "external": 0.4097922502334267
+  },
+  "development": {
+    "rows": 2159,
+    "prompts": 120,
+    "baseline_ba": 0.7206076875194523,
+    "candidate_ba": 0.7266184251478369,
+    "changed": 71,
+    "corrected": 38,
+    "spoiled": 25,
+    "delta_ci95": [
+      -0.0009375972611266733,
+      0.012974147992530388
+    ]
+  },
+  "development_folds": [
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.7337962962962963,
+      "candidate_ba": 0.7337962962962963,
+      "changed": 12,
+      "corrected": 5,
+      "spoiled": 5,
+      "delta_ci95": [
+        -0.013888888888888888,
+        0.013888888888888888
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.7083333333333333,
+      "candidate_ba": 0.7152777777777778,
+      "changed": 16,
+      "corrected": 9,
+      "spoiled": 6,
+      "delta_ci95": [
+        -0.009259259259259259,
+        0.023148148148148147
+      ]
+    },
+    {
+      "rows": 431,
+      "prompts": 24,
+      "baseline_ba": 0.7536231884057971,
+      "candidate_ba": 0.7721417069243155,
+      "changed": 17,
+      "corrected": 12,
+      "spoiled": 4,
+      "delta_ci95": [
+        0.0023148148148148147,
+        0.037037037037037035
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.6944444444444444,
+      "candidate_ba": 0.699074074074074,
+      "changed": 18,
+      "corrected": 9,
+      "spoiled": 7,
+      "delta_ci95": [
+        -0.013888888888888888,
+        0.023148148148148147
+      ]
+    },
+    {
+      "rows": 432,
+      "prompts": 24,
+      "baseline_ba": 0.712962962962963,
+      "candidate_ba": 0.7129629629629629,
+      "changed": 8,
+      "corrected": 3,
+      "spoiled": 3,
+      "delta_ci95": [
+        -0.011574074074074073,
+        0.011574074074074073
+      ]
+    }
+  ],
+  "reserved_audit": {
+    "rows": 540,
+    "prompts": 30,
+    "baseline_ba": 0.7166666666666667,
+    "candidate_ba": 0.7314814814814815,
+    "changed": 23,
+    "corrected": 13,
+    "spoiled": 5,
+    "delta_ci95": [
+      0.0,
+      0.02962962962962963
+    ]
+  },
+  "prior_only_audit": {
+    "rows": 540,
+    "prompts": 30,
+    "baseline_ba": 0.7166666666666667,
+    "candidate_ba": 0.7203703703703704,
+    "changed": 19,
+    "corrected": 9,
+    "spoiled": 7,
+    "delta_ci95": [
+      -0.005555555555555556,
+      0.01296296296296296
+    ]
+  },
+  "external_probe_rows": 18000,
+  "official_prompt_groups": 150,
+  "development_settings": 52
+}

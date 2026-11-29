@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.fingerprint/
+.pytest_cache/
+artifacts/.building-*/
+artifacts/*.tmp
