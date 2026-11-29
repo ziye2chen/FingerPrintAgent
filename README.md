@@ -2,7 +2,16 @@
 
 一个可在本机运行的英文文本来源归因工作台。给它一段模型输出，它会在 Name That LLM 的 18 个候选模型中排序，展示每次工具调用的依据，并在需要时列出相似的训练段落。研究页可以根据开发集错误试验新的决策策略。仓库包含训练好的模型、检索索引、冻结评测和 HPC 实验记录。
 
-Kaggle 参赛版在按提示词留出的 540 条回答上取得 0.7315 的离线平衡准确率，官方 Public Score 待提交后确认。[参赛 notebook](competition/release/FingerprintAgent.ipynb) · [训练、验证与提交说明](competition/README.md)
+## Kaggle 参赛版与 V62 的离线对比
+
+评估按提示词分组，指标为 18 个候选模型的平均召回率（平衡准确率）。V62 代理基线使用公开预测回放 V62 的最终决策，两种方法在相同的回答上评分。
+
+| 评估集 | 提示词数 | 回答数 | V62 代理基线 | FingerprintAgent | 绝对提升 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 开发集（五折验证） | 120 | 2,159 | 0.7206 | **0.7266** | +0.0060 |
+| 预留集（固定参数后评估） | 30 | 540 | 0.7167 | **0.7315** | +0.0148 |
+
+V62 的历史最佳 Kaggle Public Score 为 **0.730**。FingerprintAgent 的官方分数待提交后确认。[验证记录](competition/release/validation.json) · [参赛 notebook](competition/release/FingerprintAgent.ipynb) · [训练与提交说明](competition/README.md)
 
 ## 启动与演示
 
