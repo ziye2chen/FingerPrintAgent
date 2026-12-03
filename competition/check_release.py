@@ -1,4 +1,4 @@
-"""Exercise the actual notebook's preview and final stage using the local Qwen mount."""
+"""Exercise the release's preview and final inference cells against frozen labeled predictions."""
 import argparse
 import hashlib
 import json
@@ -26,7 +26,13 @@ def main():
     nbformat.validate(nb)
     ref = json.loads(json.loads((args.assets / "reference-v62-response.json").read_text(encoding="utf-8"))
                      ["blob"]["source"])
-    assert nb.metadata.kaggle.dataSources == ref["metadata"]["kaggle"]["dataSources"]
+    groups = json.loads(Path(__file__).with_name("glm-segments.json").read_text(encoding="utf-8"))
+    replacements = {g["replaces_version_id"]: g["version_id"] for g in groups.values()}
+    pins = ref["metadata"]["kaggle"]["dataSources"]
+    expected = [{**p, "sourceId": replacements.get(p["sourceId"], p["sourceId"])}
+                if p["sourceType"] == "datasetVersion" else p for p in pins]
+    assert (len(pins) == 47 and sum(a != b for a, b in zip(pins, expected)) == 3
+            and nb.metadata.kaggle.dataSources == expected)
     codes = [c.source for c in nb.cells if c.cell_type == "code"]
     for i, src in enumerate(codes):
         src = src.split("\n", 1)[1] if src.startswith("%%writefile") else src
@@ -86,7 +92,8 @@ def main():
             np.testing.assert_array_equal(full.model, expected)
         assert len(full) == metrics["reserved_audit"]["rows"]
         proof = {"notebook_sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
-                 "kaggle_inputs_inherited": len(nb.metadata.kaggle.dataSources),
+                 "kaggle_inputs_total": len(pins), "kaggle_inputs_inherited": 44,
+                 "glm_dataset_replacements": len(groups),
                  "preview": preview_report, "audit_final_stage": g["_fa_report"],
                  "audit_predictions_equal_validation": True, "kaggle_hidden_rerun": False}
         (args.release / "verification.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")

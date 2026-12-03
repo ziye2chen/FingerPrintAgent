@@ -1,0 +1,11 @@
+[Unit]
+Description=Read-only Kaggle GLM dataset mount for Fingerprint Agent
+
+[Service]
+WorkingDirectory=%h/fingerprint-agent/kaggle
+ExecStart=%h/fingerprint-agent/kaggle/venv/bin/python %h/fingerprint-agent/kaggle/app/mount_glm.py %h/fingerprint-agent/kaggle/input/datasets/tbn12321 --gcs-endpoint storage-download.googleapis.com
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

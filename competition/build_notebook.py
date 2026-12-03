@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import textwrap
 
 import numpy as np
@@ -35,6 +36,44 @@ def new_cell(kind, src):
     if kind == "code":
         data.update(outputs=[], execution_count=None)
     return data
+
+
+def update_mounts(nb, meta):
+    groups = json.loads(source("glm-segments.json"))
+    refs = {g["replaces"]: g["dataset"] for g in groups.values()}
+    pins = {g["replaces_version_id"]: g["version_id"] for g in groups.values()}
+    inputs = nb["metadata"]["kaggle"]["dataSources"]
+    assert {entry["sourceId"] for entry in inputs if entry["sourceType"] == "datasetVersion"} >= pins.keys()
+    assert set(meta["datasetDataSources"]) >= refs.keys()
+    for entry in inputs:
+        if entry["sourceType"] == "datasetVersion" and entry["sourceId"] in pins:
+            entry["sourceId"] = pins[entry["sourceId"]]
+    meta["datasetDataSources"] = [refs.get(ref, ref) for ref in meta["datasetDataSources"]]
+    sources = {kind + "_sources": meta[kind + "DataSources"]
+               for kind in ("competition", "dataset", "kernel", "model")}
+    names = dict(refs)
+    names.update({a.split("/")[1]: b.split("/")[1] for a, b in refs.items()})
+    pattern = re.compile("|".join(re.escape(name) for name in sorted(names, key=len, reverse=True)))
+    for i in (6, 21, 27):
+        nb["cells"][i]["source"] = pattern.sub(lambda m: names[m[0]], cell(nb, i)).splitlines(keepends=True)
+    setup = cell(nb, 27)
+    start = setup.index("    def _segs(pattern, n, name):")
+    end = setup.index("\n", setup.index("    V1_GLM53 = _segs(", start))
+    setup = setup[:start] + '    V1_FLASH, V1_GLM53 = link_segments(_glm_paths, _glm_groups, Path("/kaggle/temp"))' + setup[end:]
+    nb["cells"][27]["source"] = setup.splitlines(keepends=True)
+    preflight = (source("kaggle_inputs.py") + "\n_sources = " + repr(sources) +
+                 "\n_glm_groups = " + repr(groups) + '''
+adapted_pb115_dir, _glm_paths = check_inputs(Path("/kaggle/input"), _sources, _glm_groups)
+_input_report = {
+    "sources": sum(map(len, _sources.values())),
+    "pb115": str(adapted_pb115_dir),
+    "glm_files": {name: {"path": str(p), "bytes": p.stat().st_size} for name, p in sorted(_glm_paths.items())},
+}
+Path("/kaggle/working/input-check.json").write_text(json.dumps(_input_report, indent=2))
+print(f"Verified {len(_glm_paths)} GGUF v3 shards and {_input_report['sources']} Kaggle inputs.", flush=True)
+''')
+    # Run before even the preview's first parquet write. Replace V62's three overlapping checks.
+    nb["cells"][2:6] = [new_cell("code", preflight), nb["cells"][2]]
 
 
 def runtime_source(config, weight_bytes):
@@ -138,6 +177,10 @@ def main():
     nb["cells"][32] = new_cell("code", audit)
     nb["cells"][32:32] = [new_cell("code", "%%writefile fingerprint_probe.py\n" + helpers),
                           new_cell("code", setup), new_cell("code", run)]
+    update_mounts(nb, meta)
+    introduction += ("\n\nThe 25 GLM weight shards are mounted from tbn12321’s mirrors of jinghengwu’s "
+                     "original datasets. The preview checks their filenames, byte sizes and GGUF headers. "
+                     "See `input-check.json` in the notebook output.")
     nb["cells"].insert(0, new_cell("markdown", introduction))
     nb["metadata"]["fingerprint_agent"] = {"reference": REFERENCE, "version": 62, "sha256": V62_SHA,
                                           "configuration": cfg, "upstream_public_score": .730}
@@ -147,7 +190,7 @@ def main():
         c.setdefault("id", f"fingerprint-{i:03d}")
     name = "FingerprintAgent.ipynb"
     path = args.release / name
-    path.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     template = dict(id="YOUR-KAGGLE-USERNAME/" + SLUG, title="Fingerprint Agent NTL Calibrated Probe",
                     code_file=name, language="python", kernel_type="notebook", is_private=True,
                     enable_gpu=True, enable_internet=False, machine_shape=meta["machineShape"],

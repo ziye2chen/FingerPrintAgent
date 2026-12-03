@@ -1,0 +1,15 @@
+{
+  "notebook": "ziechan/fingerprint-agent-ntl-calibrated-probe",
+  "version": 1,
+  "notebook_sha256": "b1af4cd481cf0c11fdf9cc0d2ea18591a7999a026fb7b04a27610dca9ee60b05",
+  "input_report_sha256": "285118ba5dae3decadcd914c8079e28006de3541fe502b1d5853ec94ac8a89b9",
+  "sources": 47,
+  "glm_shards": 25,
+  "glm_bytes": 395698802464,
+  "visible_rows": 3,
+  "gpu_rows": 3,
+  "submission_sha256": "8ec476c35b6824a1dbb7745ec4bc2308cd40d2d4d758e82ef4e69042159dbed3",
+  "machine_shape": "NvidiaTeslaT4",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "internet_enabled": false
+}

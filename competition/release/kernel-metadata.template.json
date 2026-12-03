@@ -14,9 +14,9 @@
     "name-that-llm"
   ],
   "dataset_sources": [
-    "jamesliebel/glm53-iq3xxs-segs-a-mirror",
-    "jamesliebel/glm53-iq3xxs-segs-b-mirror",
-    "jamesliebel/glm53-flash-iq3xxs-segs-mirror",
+    "tbn12321/glm53-iq3xxs-segs-a-mirror2",
+    "tbn12321/glm53-iq3xxs-segs-b-mirror2",
+    "tbn12321/glm53-flash-iq3xxs-segs-mirror2",
     "dhruvtibarewal/nlm-l24-adapters",
     "lightningv08/ntl-olmo2-native24-final-inference-assets",
     "crtproduction/name-that-llm-open-pool",

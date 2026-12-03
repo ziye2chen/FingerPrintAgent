@@ -1,0 +1,157 @@
+{
+  "flash": {
+    "dataset": "tbn12321/glm53-flash-iq3xxs-segs-mirror2",
+    "version": 1,
+    "version_id": 22817465,
+    "original": "jinghengwu/ntl-flash-iq3xxs-segs",
+    "replaces": "jamesliebel/glm53-flash-iq3xxs-segs-mirror",
+    "replaces_version_id": 21639905,
+    "files": [
+      {
+        "name": "flash_iq3xxs-seg00-of-06-L0-8.gguf",
+        "bytes": 14879704352,
+        "md5": "bfa29447546e66d2371cc64027cabec3"
+      },
+      {
+        "name": "flash_iq3xxs-seg01-of-06-L8-16.gguf",
+        "bytes": 22864262976,
+        "md5": "cba7ab488084b427128ae4b55fa4471e"
+      },
+      {
+        "name": "flash_iq3xxs-seg02-of-06-L16-24.gguf",
+        "bytes": 21821175680,
+        "md5": "6948fe0ef5b1ead67c4649983f4a43ca"
+      },
+      {
+        "name": "flash_iq3xxs-seg03-of-06-L24-32.gguf",
+        "bytes": 21821175680,
+        "md5": "0aaadd055240249bddb2feb2ab8f31d7"
+      },
+      {
+        "name": "flash_iq3xxs-seg04-of-06-L32-40.gguf",
+        "bytes": 21821175680,
+        "md5": "e378216301684ca2b20c2a27e338ecf3"
+      },
+      {
+        "name": "flash_iq3xxs-seg05-of-06-L40-45.gguf",
+        "bytes": 14407253632,
+        "md5": "1ad2ead94a4e826584693e01f712482e"
+      }
+    ]
+  },
+  "glm53_a": {
+    "dataset": "tbn12321/glm53-iq3xxs-segs-a-mirror2",
+    "version": 1,
+    "version_id": 22820298,
+    "original": "jinghengwu/ntl-glm53-iq3xxs-segs-a",
+    "replaces": "jamesliebel/glm53-iq3xxs-segs-a-mirror",
+    "replaces_version_id": 21641030,
+    "files": [
+      {
+        "name": "glm53_iq3xxs-seg00-of-19-L0-6.gguf",
+        "bytes": 12753355264,
+        "md5": "3be93dc5193cda567155f508955058b2"
+      },
+      {
+        "name": "glm53_iq3xxs-seg01-of-19-L6-10.gguf",
+        "bytes": 15651714688,
+        "md5": "0ae99a9a4aacff3452b7070c77a7dd76"
+      },
+      {
+        "name": "glm53_iq3xxs-seg02-of-19-L10-14.gguf",
+        "bytes": 14583346912,
+        "md5": "200228cd4cf90f2f7a226a3a6b5b28a3"
+      },
+      {
+        "name": "glm53_iq3xxs-seg03-of-19-L14-18.gguf",
+        "bytes": 14583346912,
+        "md5": "99aa08f326cf25a8b9119d9a4a377a61"
+      },
+      {
+        "name": "glm53_iq3xxs-seg04-of-19-L18-22.gguf",
+        "bytes": 14583346912,
+        "md5": "17268ce68ca3197921d3b9aab494b427"
+      },
+      {
+        "name": "glm53_iq3xxs-seg05-of-19-L22-26.gguf",
+        "bytes": 14583346912,
+        "md5": "5d93e42f25a643146089e47be2c4abe8"
+      },
+      {
+        "name": "glm53_iq3xxs-seg06-of-19-L26-30.gguf",
+        "bytes": 14583346912,
+        "md5": "576656a23dd0ab7dda1633715c3b33d8"
+      },
+      {
+        "name": "glm53_iq3xxs-seg07-of-19-L30-34.gguf",
+        "bytes": 14583346912,
+        "md5": "153c6b6f3211d73d4d9a20a5e6a7b1b6"
+      },
+      {
+        "name": "glm53_iq3xxs-seg08-of-19-L34-38.gguf",
+        "bytes": 14583346912,
+        "md5": "66b77a46e21a0d1f79629e70a44ba8e3"
+      },
+      {
+        "name": "glm53_iq3xxs-seg09-of-19-L38-42.gguf",
+        "bytes": 14583346912,
+        "md5": "0716fbc7b02f1ee43ce5f9e0415f174f"
+      }
+    ]
+  },
+  "glm53_b": {
+    "dataset": "tbn12321/glm53-iq3xxs-segs-b-mirror2",
+    "version": 1,
+    "version_id": 22822584,
+    "original": "jinghengwu/ntl-glm53-iq3xxs-segs-b",
+    "replaces": "jamesliebel/glm53-iq3xxs-segs-b-mirror",
+    "replaces_version_id": 21641805,
+    "files": [
+      {
+        "name": "glm53_iq3xxs-seg10-of-19-L42-46.gguf",
+        "bytes": 14583346912,
+        "md5": "16c4fc0f57879e0f9862bc423b111c78"
+      },
+      {
+        "name": "glm53_iq3xxs-seg11-of-19-L46-50.gguf",
+        "bytes": 14583346912,
+        "md5": "ed2e709ed11cee6a335a94c592fd8a11"
+      },
+      {
+        "name": "glm53_iq3xxs-seg12-of-19-L50-54.gguf",
+        "bytes": 14583346912,
+        "md5": "8b89c8c47778391a5c24958e3fddac66"
+      },
+      {
+        "name": "glm53_iq3xxs-seg13-of-19-L54-58.gguf",
+        "bytes": 14583346912,
+        "md5": "dabefce36f44c7d85b0b289551703d00"
+      },
+      {
+        "name": "glm53_iq3xxs-seg14-of-19-L58-62.gguf",
+        "bytes": 14583346912,
+        "md5": "efc14631da5eaca6665ba1c978d2f9fc"
+      },
+      {
+        "name": "glm53_iq3xxs-seg15-of-19-L62-66.gguf",
+        "bytes": 14583346912,
+        "md5": "b56ff2f07e64a7f582460ce684620850"
+      },
+      {
+        "name": "glm53_iq3xxs-seg16-of-19-L66-70.gguf",
+        "bytes": 14583346912,
+        "md5": "8e32d602cc82c2a64be00f6018a32e5e"
+      },
+      {
+        "name": "glm53_iq3xxs-seg17-of-19-L70-74.gguf",
+        "bytes": 14583346912,
+        "md5": "f48c177b55ec8341e3d1722cbc02226b"
+      },
+      {
+        "name": "glm53_iq3xxs-seg18-of-19-L74-78.gguf",
+        "bytes": 16345433920,
+        "md5": "55fc4c44e3a4a5c3597719d8fd8818a9"
+      }
+    ]
+  }
+}

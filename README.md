@@ -11,7 +11,7 @@
 | 开发集（五折验证） | 120 | 2,159 | 0.7206 | **0.7266** | +0.0060 |
 | 预留集（固定参数后评估） | 30 | 540 | 0.7167 | **0.7315** | +0.0148 |
 
-V62 的历史最佳 Kaggle Public Score 为 **0.730**。FingerprintAgent 的官方分数待提交后确认。[验证记录](competition/release/validation.json) · [参赛 notebook](competition/release/FingerprintAgent.ipynb) · [训练与提交说明](competition/README.md)
+V62 的历史最佳 Kaggle Public Score 为 **0.730**。2026 年 12 月 3 日，FingerprintAgent 私有 V1 在 Kaggle 的离线 T4 环境完成预览。47 个输入通过检查，25 个 GLM 权重分片可读，3 条可见测试样本都经过 GPU 探针并写入提交文件。隐藏集 Public Score 待确认。[Kaggle 私有 notebook](https://www.kaggle.com/code/ziechan/fingerprint-agent-ntl-calibrated-probe) · [预览核验记录](competition/release/kaggle-preview.json) · [离线验证记录](competition/release/validation.json) · [训练与提交说明](competition/README.md)
 
 ## 启动与演示
 

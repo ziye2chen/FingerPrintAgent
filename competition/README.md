@@ -21,9 +21,17 @@
 
 ## 在 Kaggle 评分
 
-1. 在参考 notebook 的版本历史中选择 V62，使用 **Copy & Edit** 创建私人副本，使其继承比赛、模型和数据挂载。[参考 notebook](https://www.kaggle.com/code/flexonafft/ntl-kiro-reproduction-residual-after-glm)
-2. 在编辑器导入 [FingerprintAgent.ipynb](release/FingerprintAgent.ipynb)。保留参考版本的 47 个输入、T4 GPU 和关闭网络的设置，使用 **Save & Run All**。
-3. 预览成功后，将这一版本的 `submission.parquet` 提交到 Name That LLM。在比赛的 **Submissions** 中读取 **Public Score**。公开预览的三行仅供检查输出格式。[比赛提交页](https://www.kaggle.com/competitions/name-that-llm/submissions)
+1. 账号 `ziechan` 可以直接从已完成预览的私有 V1 提交。2026 年 12 月 3 日的实测输出包含 47 个输入的检查记录、25 个 GLM 分片的实际挂载路径，以及 3 条经过 GPU 探针的预测。[已验证的 Kaggle notebook](https://www.kaggle.com/code/ziechan/fingerprint-agent-ntl-calibrated-probe) · [运行记录](release/kaggle-preview.json)
+2. 其他账号可用下方 CLI 创建自己的私有版本。使用网页编辑器时，从参考 notebook 的 V72 复制挂载，再导入本仓库的 V62 派生模型，选择 T4 并关闭网络。已有 V62 副本需要在 **Add Input** 中移除 `jamesliebel` 的三个旧镜像，换成下表的三个 V1 数据集，然后 **Save & Run All**。[参赛 notebook 文件](release/FingerprintAgent.ipynb) · [上游版本历史](https://www.kaggle.com/code/flexonafft/ntl-kiro-reproduction-residual-after-glm)
+3. 在成功版本的 **Submit to Competition** 中选择 `submission.parquet`。Kaggle 将在隐藏集上重新运行完整模型，成绩显示在比赛的 **Submissions** 页。[比赛提交页](https://www.kaggle.com/competitions/name-that-llm/submissions)
+
+| GLM 数据集（版本 1） | 分片数 | Kaggle 数据版本 ID |
+| --- | ---: | ---: |
+| [Flash](https://www.kaggle.com/datasets/tbn12321/glm53-flash-iq3xxs-segs-mirror2/versions/1) | 6 | 22817465 |
+| [GLM-5.3 A](https://www.kaggle.com/datasets/tbn12321/glm53-iq3xxs-segs-a-mirror2/versions/1) | 10 | 22820298 |
+| [GLM-5.3 B](https://www.kaggle.com/datasets/tbn12321/glm53-iq3xxs-segs-b-mirror2/versions/1) | 9 | 22822584 |
+
+25 个分片共 395,698,802,464 字节。核对镜像时逐项比对了 Kaggle 存储端返回的 MD5、长度和原发布者的同名文件。notebook 启动时检查文件名、精确字节数和 GGUF v3 文件头，通过后才写预测。完整评分时使用同一组已检查的分片。文件缺失时，日志列出缺失项和数据集版本链接。[文件清单与校验值](glm-segments.json)
 
 使用已认证的 Kaggle CLI 时，可从项目根目录执行下列命令。`YOUR_HANDLE` 是个人资料用户名，最后一行的版本号取自刚完成运行的版本。
 
@@ -34,7 +42,30 @@ kaggle kernels status YOUR_HANDLE/fingerprint-agent-ntl-calibrated-probe
 kaggle competitions submit name-that-llm -k YOUR_HANDLE/fingerprint-agent-ntl-calibrated-probe -v VERSION -f submission.parquet -m "Fingerprint Agent calibrated probe" --wait
 ```
 
-notebook 内嵌 V62 的 47 个版本化输入标识。CLI 元数据使用 Kaggle 提供的公开资源名和原始 Docker 镜像摘要。网页从 V62 复制可直接继承其挂载版本。
+发布文件内嵌 47 个版本化输入标识，包括 V62 的 44 个原始标识和上表的 3 个替换标识。CLI 元数据包含公开资源名和原始 Docker 镜像摘要。
+
+新构建的文件首次做云端验证时，在 `prepare_upload.py` 命令上加 `--for-verification`。预览完成后，用 `kaggle kernels pull REF/VERSION -m` 取回同一版本的源文件和元数据，用 `kaggle kernels output REF/VERSION` 取回输出。把这两个目录分别传给 `check_cloud_preview.py --pulled` 和 `--output`，并指定 `--version` 和官方压缩包 `--official`。它会逐项复核云端代码、挂载、文件哈希以及可见测试 ID 的顺序。
+
+## 远程 Linux 开发环境
+
+Jetson Thor 使用 ARM64 原生 PyTorch/CUDA 环境。项目目录是 `~/fingerprint-agent/kaggle`。用户级服务将三个公开 GLM 数据集以只读方式挂在 `input/datasets/tbn12321`，文件按需向 Kaggle 存储读取。每次请求都会验证范围、长度及存储端 MD5。可在 Thor 上运行以下命令复核所有分片。
+
+```bash
+cd ~/fingerprint-agent/kaggle
+systemctl --user status fingerprint-kaggle-glm
+venv/bin/python app/check_mounts.py input --glm-only
+```
+
+挂载服务使用 Linux FUSE、`fusepy==3.0.1` 和 `requests`。在备齐全部 47 个输入的 Linux 目录上，运行 `python competition/check_mounts.py /path/to/input` 可以执行与 notebook 相同的挂载预检。[服务配置](fingerprint-kaggle-glm.service) · [挂载实现](mount_glm.py)
+
+x86_64 的 HPC 使用 Singularity 和 Kaggle GPU 镜像。将 `competition/release` 放到 `$KAGGLE_PROJECT_DIR/app/release`，将实际比赛输入放入 `$KAGGLE_PROJECT_DIR/inputs`。在分配到的 GPU 节点运行以下命令。集群无法从公网上拉取镜像时，`KAGGLE_OCI_DIR` 可指向预先传入的 OCI 布局目录；构建前会核对镜像摘要和所有层的 SHA-256。
+
+```bash
+export KAGGLE_PROJECT_DIR="$HOME/fingerprintagent_kaggle"
+bash competition/run_kaggle.sh image
+bash competition/run_kaggle.sh smoke
+bash competition/run_kaggle.sh notebook
+```
 
 ## 复现实验
 
