@@ -1,6 +1,8 @@
 {
-  "notebook_sha256": "a01561bb592dc22bc052c623619fd04b2ac4aba5f8c8918a20dfbf4572ec1d2d",
-  "kaggle_inputs_inherited": 47,
+  "notebook_sha256": "b1af4cd481cf0c11fdf9cc0d2ea18591a7999a026fb7b04a27610dca9ee60b05",
+  "kaggle_inputs_total": 47,
+  "kaggle_inputs_inherited": 44,
+  "glm_dataset_replacements": 3,
   "preview": {
     "rows": 3,
     "eligible": 3,
@@ -28,5 +30,21 @@
     }
   },
   "audit_predictions_equal_validation": true,
-  "kaggle_hidden_rerun": false
+  "kaggle_hidden_rerun": false,
+  "runtime": {
+    "architecture": "aarch64",
+    "python": "3.12.0",
+    "gpu": "NVIDIA Thor",
+    "torch": "2.12.0+cu130",
+    "cuda": "13.0"
+  },
+  "full_notebook_preview": {
+    "executed_code_cells": 32,
+    "inputs": 47,
+    "glm_shards": 25,
+    "glm_bytes": 395698802464,
+    "rows": 3,
+    "predictions_match_replay": true,
+    "submission_sha256": "446eadd5a6c5c0f5b47be3d03d470197ef12dc9439254536c51f5a8eff8f449b"
+  }
 }

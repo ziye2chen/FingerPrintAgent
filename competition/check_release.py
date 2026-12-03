@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import sys
 import tempfile
 import time
@@ -20,6 +21,7 @@ def main():
     p.add_argument("--official", type=Path, required=True)
     p.add_argument("--assets", required=True, type=Path)
     p.add_argument("--release", required=True, type=Path)
+    p.add_argument("--executed-dir", type=Path, help="Working directory of a completed full notebook preview")
     args = p.parse_args()
     bundle = args.release / "FingerprintAgent.ipynb"
     nb = nbformat.read(bundle, as_version=4)
@@ -96,6 +98,30 @@ def main():
                  "glm_dataset_replacements": len(groups),
                  "preview": preview_report, "audit_final_stage": g["_fa_report"],
                  "audit_predictions_equal_validation": True, "kaggle_hidden_rerun": False}
+        runtime = {"architecture": platform.machine(), "python": platform.python_version()}
+        if preview_report["gpu_rows"]:
+            import torch
+            runtime.update(gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__), cuda=torch.version.cuda)
+        proof["runtime"] = runtime
+        if args.executed_dir:
+            work = args.executed_dir
+            finished = nbformat.read(work / "FingerprintAgent.executed.ipynb", as_version=4)
+            assert [(c.cell_type, c.source) for c in finished.cells] == [(c.cell_type, c.source) for c in nb.cells]
+            executed = [c for c in finished.cells if c.cell_type == "code" and c.source.strip()]
+            assert all(c.execution_count is not None and all(o.output_type != "error" for o in c.outputs)
+                       for c in executed)
+            mounts = json.loads((work / "input-check.json").read_text())
+            sizes = {f["name"]: f["bytes"] for group in groups.values() for f in group["files"]}
+            assert mounts["sources"] == len(pins) and sizes == {n: v["bytes"] for n, v in mounts["glm_files"].items()}
+            result = work / "submission.parquet"
+            pd.testing.assert_frame_equal(pd.read_parquet(result), sample, check_dtype=False)
+            parquet_sha = hashlib.sha256(result.read_bytes()).hexdigest()
+            audit = json.loads((work / "variant-proof.json").read_text())
+            assert audit["visible_preview"] and audit["sha256"] == parquet_sha
+            proof["full_notebook_preview"] = {"executed_code_cells": len(executed), "inputs": mounts["sources"],
+                                              "glm_shards": len(sizes), "glm_bytes": sum(sizes.values()),
+                                              "rows": len(sample), "predictions_match_replay": True,
+                                              "submission_sha256": parquet_sha}
         (args.release / "verification.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
         print(json.dumps(proof, indent=2))
 

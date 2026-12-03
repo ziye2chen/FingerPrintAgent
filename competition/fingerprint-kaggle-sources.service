@@ -1,0 +1,11 @@
+[Unit]
+Description=Read-only Kaggle model, dataset and notebook inputs for Fingerprint Agent
+
+[Service]
+WorkingDirectory=%h/fingerprint-agent/kaggle
+ExecStart=%h/fingerprint-agent/kaggle/venv/bin/python %h/fingerprint-agent/kaggle/app/mount_sources.py %h/fingerprint-agent/kaggle/assets/kaggle-catalog.json %h/fingerprint-agent/kaggle/public --link-root %h/fingerprint-agent/kaggle/input --gcs-endpoint storage-download.googleapis.com
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

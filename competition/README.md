@@ -48,15 +48,16 @@ kaggle competitions submit name-that-llm -k YOUR_HANDLE/fingerprint-agent-ntl-ca
 
 ## 远程 Linux 开发环境
 
-Jetson Thor 使用 ARM64 原生 PyTorch/CUDA 环境。项目目录是 `~/fingerprint-agent/kaggle`。用户级服务将三个公开 GLM 数据集以只读方式挂在 `input/datasets/tbn12321`，文件按需向 Kaggle 存储读取。每次请求都会验证范围、长度及存储端 MD5。可在 Thor 上运行以下命令复核所有分片。
+Jetson Thor 使用 ARM64 原生 PyTorch/CUDA，项目目录是 `~/fingerprint-agent/kaggle`。GLM 服务提供三个只读数据集，文件按需向 Kaggle 存储读取，每次请求都会核对范围、长度及存储端 MD5。第二个服务按 notebook 的数字版本 ID 解析另外 43 个公开输入，包含 1,701 个文件。比赛 CSV 来自参赛压缩包，PB115 与 Qwen3-4B 可使用校验过的本地副本。Thor 使用公开数据服务取得文件，代码提交在 Kaggle 的关闭网络环境执行。
 
 ```bash
 cd ~/fingerprint-agent/kaggle
-systemctl --user status fingerprint-kaggle-glm
-venv/bin/python app/check_mounts.py input --glm-only
+systemctl --user is-active fingerprint-kaggle-glm fingerprint-kaggle-sources
+venv/bin/python app/check_mounts.py input --metadata app/release/kernel-metadata.template.json
+bash app/run_jetson_preview.sh
 ```
 
-挂载服务使用 Linux FUSE、`fusepy==3.0.1` 和 `requests`。在备齐全部 47 个输入的 Linux 目录上，运行 `python competition/check_mounts.py /path/to/input` 可以执行与 notebook 相同的挂载预检。[服务配置](fingerprint-kaggle-glm.service) · [挂载实现](mount_glm.py)
+挂载服务使用 Linux FUSE、`fusepy==3.0.1` 和 `requests`。两个用户级服务随登录启动。公开文件目录记录资源名、版本和文件名，下载时重新取得相应版本的短期链接。更换发布版本后，运行 `venv/bin/python app/public_inputs.py --release app/release --out assets/kaggle-catalog.json`，随后重启 `fingerprint-kaggle-sources` 服务。在其他备齐输入的 Linux 目录上，`python competition/check_mounts.py /path/to/input` 可直接执行相同预检。[GLM 服务](fingerprint-kaggle-glm.service) · [其他输入服务](fingerprint-kaggle-sources.service) · [版本目录生成代码](public_inputs.py)
 
 x86_64 的 HPC 使用 Singularity 和 Kaggle GPU 镜像。将 `competition/release` 放到 `$KAGGLE_PROJECT_DIR/app/release`，将实际比赛输入放入 `$KAGGLE_PROJECT_DIR/inputs`。在分配到的 GPU 节点运行以下命令。集群无法从公网上拉取镜像时，`KAGGLE_OCI_DIR` 可指向预先传入的 OCI 布局目录；构建前会核对镜像摘要和所有层的 SHA-256。
 
@@ -66,6 +67,8 @@ bash competition/run_kaggle.sh image
 bash competition/run_kaggle.sh smoke
 bash competition/run_kaggle.sh notebook
 ```
+
+同一发布文件已经在 Thor 上从头执行全部 32 个代码单元。该机使用 PRoot 5.5.0 映射 `/kaggle` 路径，原生运行 Python 3.12、PyTorch 2.12 和 CUDA 13.0。3 条可见样本的 ID 和预测标签与 Kaggle T4 逐项一致。单独回放的 540 条预留样本中，329 条经过 GPU 探针，最终标签全部与冻结评估记录一致。[PRoot 版本](https://github.com/proot-me/proot/releases/tag/v5.5.0) · [Thor 验证记录](release/verification.json) · [Kaggle T4 验证记录](release/kaggle-preview.json)
 
 ## 复现实验
 
