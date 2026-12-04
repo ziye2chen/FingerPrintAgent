@@ -1,6 +1,6 @@
 # Fingerprint Agent 参赛模型
 
-[FingerprintAgent.ipynb](release/FingerprintAgent.ipynb) 可以导入 Kaggle。它在 flexonafft 的 V62 之后运行一次类别校准，并用 Qwen3-4B-Base 的中间层表示区分候选模型。V62 的公开成绩为 0.730。本项目以 Kaggle 给新提交返回严格高于 0.730 的 Public Score 为验收条件。[V62 的参赛 notebook](https://www.kaggle.com/code/flexonafft/ntl-kiro-reproduction-residual-after-glm)
+参赛 notebook 在 flexonafft 的 V62 之后运行一次类别校准，并用 Qwen3-4B-Base 的中间层表示区分候选模型。Kaggle 已完成对 V1 提交 `59285919` 的评分，Public Score 为 **0.728**，V62 历史最佳为 **0.730**。下一阶段的目标是取得 **高于 0.800** 的正式 Public Score。[参赛文件](release/FingerprintAgent.ipynb) · [V1 提交记录](release/kaggle-submission.json) · [V62 的参赛 notebook](https://www.kaggle.com/code/flexonafft/ntl-kiro-reproduction-residual-after-glm)
 
 ## 离线结果
 
@@ -12,6 +12,26 @@
 指标为 18 个模型召回率的算术平均值。开发阶段比较了 52 组设置，每组都在三种公开预测组合上评估。选定的设置在三种组合上的增益分别为 0.0060、0.0023 和 0.0037。固定参数后才评估留出的 30 个提示词。540 条回答中有 23 条预测发生改变，13 条从错误变成正确，5 条从正确变成错误，另 5 条变成了另一种错误。按提示词重抽样得到的增益 95% 区间约为 0.0000 至 0.0296。[验证记录](release/validation.json)
 
 代理基线结合公开的折外预测和外部语料分类器。每折用其训练部分重训 PB115 似然分类器，并在验证部分回放 V62 的最终决策代码。公开特征模型沿用各自的训练折和外部数据。这种代理验证可以比较两种方法在相同回答上的差异，Kaggle 隐藏集成绩需要提交后读取。[公开预测资源](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets) · [PB115 特征](https://www.kaggle.com/datasets/lumibee/ntl-prefixb-full-115)
+
+## 冲击 0.800 的实验依据
+
+2026 年 12 月 4 日复核了五折开发集的 590 个错误。取 V1 的最终标签为首选，依次补入 V62 代理概率最高的其他标签，两个候选的按类平均覆盖率为 0.8782，三个为 0.9467。在首选错误的样本中，第二候选正确的有 327 条。开发集与 Kaggle 隐藏集分别评分，候选覆盖率衡量的是理想选择器能够利用的空间。[逐组计数](release/shortlist-study.json)
+
+| 检查的两个候选 | 两个候选符合条件的回答数 | 首选错、另一候选正确 |
+| --- | ---: | ---: |
+| Gemini 3.7 Flash 与 3.8 Flash | 200 | 68 |
+| GPT 5.6 Luna、Sol、Terra 中任意两个 | 272 | 53 |
+| 一个 Claude 与一个 GLM | 405 | 49 |
+
+只在表中三组交换前两个候选，即使 170 次可挽回的错误全部纠正、所有原正确项都保住，开发分也仅到 0.8054。61 条 Claude 回答被判作 GLM 时全部触发了 GLM 保护规则。第一项实验应让独立证据在 GLM 似然较弱时有机会推翻该决定，同时统计损失的原正确项。第二项实验是在 HPC 上训练一个以 18 个来源标签为条件的轻量语言模型，推理时给前三候选分别计算文本的逐词生成概率。每次改动按提示词做配对验证，另用独立来源和新的提示词检验泛化。比赛的公榜和私榜模型比例不同，验证还需改变各类所占比例。[比赛评估说明](https://www.kaggle.com/competitions/name-that-llm/overview/evaluation)
+
+已在 Jetson Thor 上用 Open Pool v19 的 1,977 组 GPT 5.6 提示词、5,931 条回答训练了一个轻量对照模型。每组三个回答来自同一数据源且有匹配的服务端模型标识。分类器学习两种模型在同一提示词下词序、用词和标点特征的差异。对相应的前两名在代理概率上相差不超过 0.10 的 83 条开发样本，它改判 42 条，纠正 13 条、改错 22 条，整体平衡准确率从 0.7266 降至 0.7225。此次实验使用开发集，未产生 Kaggle 提交。[实验代码](shortlist_study.py) · [结果](release/shortlist-study.json) · [Open Pool v19](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/19)
+
+生成开发集预测后可复现实验。
+
+```bash
+python competition/shortlist_study.py --official /path/to/name-that-llm.zip --trained .fingerprint/competition/trained --pool .fingerprint/competition/ntl_open_pool.parquet --out shortlist-study.json
+```
 
 ## 最终配置
 

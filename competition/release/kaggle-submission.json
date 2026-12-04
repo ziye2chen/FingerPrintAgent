@@ -1,0 +1,13 @@
+{
+  "competition": "name-that-llm",
+  "notebook": "ziechan/fingerprint-agent-ntl-calibrated-probe",
+  "notebook_version": 1,
+  "submission_id": 59285919,
+  "file": "submission.parquet",
+  "submitted_at_utc": "2026-12-03T04:39:45.513000Z",
+  "status": "COMPLETE",
+  "public_score": "0.728",
+  "reference_public_score": "0.730",
+  "difference": "-0.002",
+  "strictly_above_reference": false
+}

@@ -2,7 +2,7 @@
 
 一个可在本机运行的英文文本来源归因工作台。给它一段模型输出，它会在 Name That LLM 的 18 个候选模型中排序，展示每次工具调用的依据，并在需要时列出相似的训练段落。研究页可以根据开发集错误试验新的决策策略。仓库包含训练好的模型、检索索引、冻结评测和 HPC 实验记录。
 
-## Kaggle 参赛版与 V62 的离线对比
+## Kaggle 正式成绩与 V62 对比
 
 评估按提示词分组，指标为 18 个候选模型的平均召回率（平衡准确率）。V62 代理基线使用公开预测回放 V62 的最终决策，两种方法在相同的回答上评分。
 
@@ -11,7 +11,9 @@
 | 开发集（五折验证） | 120 | 2,159 | 0.7206 | **0.7266** | +0.0060 |
 | 预留集（固定参数后评估） | 30 | 540 | 0.7167 | **0.7315** | +0.0148 |
 
-V62 的历史最佳 Kaggle Public Score 为 **0.730**。2026 年 12 月 3 日，FingerprintAgent 私有 V1 在 Kaggle 的离线 T4 环境完成预览。47 个输入通过检查，25 个 GLM 权重分片可读，3 条可见测试样本的预测与 Jetson Thor 逐项一致。正式提交编号为 `59285919`，隐藏集 Public Score 待确认。[Kaggle 私有 notebook](https://www.kaggle.com/code/ziechan/fingerprint-agent-ntl-calibrated-probe) · [云端预览](competition/release/kaggle-preview.json) · [Thor 回放](competition/release/verification.json) · [训练与提交说明](competition/README.md)
+FingerprintAgent V1 的正式 Kaggle Public Score 为 **0.728**。12 月 3 日提交的 `59285919` 已完成评分，比 V62 的历史最佳 **0.730** 低 0.002。下一阶段的公开榜目标为 **严格超过 0.800**。[正式提交记录](competition/release/kaggle-submission.json) · [Kaggle 提交页](https://www.kaggle.com/competitions/name-that-llm/submissions)
+
+在 2,159 条开发回答上，保留 V1 首选并补入代理模型排名最高的另外两个标签，三个候选覆盖真实标签的平均召回率为 **0.9467**。Thor 上的 GPT 5.6 配对词序分类实验净损失 9 条正确预测。下一轮将优先验证 Claude 与 GLM 的保护规则，并训练能为各候选模型独立计算文本生成概率的模型。[错误分析与实验记录](competition/release/shortlist-study.json) · [训练与提交说明](competition/README.md) · [云端预览](competition/release/kaggle-preview.json) · [Thor 回放](competition/release/verification.json)
 
 ## 启动与演示
 

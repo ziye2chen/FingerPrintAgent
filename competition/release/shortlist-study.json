@@ -1,0 +1,533 @@
+{
+  "rows": 2159,
+  "errors": 590,
+  "shortlist_coverage": {
+    "1": {
+      "rows": 1569,
+      "balanced_recall": 0.7266184251478369
+    },
+    "2": {
+      "rows": 1896,
+      "balanced_recall": 0.8781629318394023
+    },
+    "3": {
+      "rows": 2044,
+      "balanced_recall": 0.9467359165888577
+    }
+  },
+  "within_provider_errors": 362,
+  "routed_top_two": {
+    "gemini_37_38": {
+      "rows": 200,
+      "recoverable_errors": 68
+    },
+    "gpt_56_trio": {
+      "rows": 272,
+      "recoverable_errors": 53
+    },
+    "claude_glm": {
+      "rows": 405,
+      "recoverable_errors": 49
+    }
+  },
+  "oracle_balanced_accuracy_for_only_these_swaps": 0.8054193899782135,
+  "claude_predicted_glm": 61,
+  "claude_predicted_glm_with_glm_protection": 61,
+  "confusions": [
+    {
+      "a": "gemini-3.7-flash",
+      "b": "gemini-3.8-flash",
+      "errors": 77
+    },
+    {
+      "a": "gpt-5.6-sol",
+      "b": "gpt-5.6-terra",
+      "errors": 32
+    },
+    {
+      "a": "gpt-5.6-luna",
+      "b": "gpt-5.6-sol",
+      "errors": 29
+    },
+    {
+      "a": "gpt-5.6-luna",
+      "b": "gpt-5.6-terra",
+      "errors": 25
+    },
+    {
+      "a": "gemini-3.6-flash",
+      "b": "gemini-3.7-flash",
+      "errors": 25
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "glm-5.3-flash",
+      "errors": 24
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "kimi-k3",
+      "errors": 24
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "glm-5.3",
+      "errors": 21
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "claude-opus-4-8",
+      "errors": 21
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "claude-sonnet-5",
+      "errors": 17
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "qwen3.8-max",
+      "errors": 14
+    },
+    {
+      "a": "gemini-3.6-flash",
+      "b": "gemini-3.8-flash",
+      "errors": 14
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "claude-sonnet-5",
+      "errors": 13
+    },
+    {
+      "a": "claude-opus-5",
+      "b": "glm-5.3",
+      "errors": 12
+    },
+    {
+      "a": "gemini-3.1-pro-preview",
+      "b": "gemini-3.6-flash",
+      "errors": 12
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "gpt-5.6-terra",
+      "errors": 12
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "gpt-5.6-sol",
+      "errors": 12
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "claude-sonnet-5",
+      "errors": 11
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "kimi-k3",
+      "errors": 10
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "kimi-k3",
+      "errors": 10
+    },
+    {
+      "a": "gpt-5.6-luna",
+      "b": "gpt-6-astra",
+      "errors": 10
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "claude-opus-5",
+      "errors": 8
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "glm-5.3",
+      "errors": 7
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "glm-5.3",
+      "errors": 7
+    },
+    {
+      "a": "glm-5.3",
+      "b": "kimi-k3",
+      "errors": 7
+    },
+    {
+      "a": "gemini-3.1-pro-preview",
+      "b": "gemini-3.7-flash",
+      "errors": 6
+    },
+    {
+      "a": "gpt-5.6-sol",
+      "b": "kimi-k3",
+      "errors": 6
+    },
+    {
+      "a": "gpt-5.6-terra",
+      "b": "qwen3.8-max",
+      "errors": 6
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "claude-opus-4-8",
+      "errors": 6
+    },
+    {
+      "a": "claude-opus-5",
+      "b": "glm-5.3-flash",
+      "errors": 6
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "glm-5.3-flash",
+      "errors": 6
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "glm-5.3",
+      "errors": 6
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "gpt-5.6-luna",
+      "errors": 6
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "claude-opus-4-6",
+      "errors": 6
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "glm-5.3-flash",
+      "errors": 5
+    },
+    {
+      "a": "gpt-5.6-luna",
+      "b": "qwen3.8-max",
+      "errors": 5
+    },
+    {
+      "a": "kimi-k3",
+      "b": "qwen3.8-max",
+      "errors": 4
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "qwen3.8-max",
+      "errors": 4
+    },
+    {
+      "a": "gpt-5.6-terra",
+      "b": "gpt-6-astra",
+      "errors": 4
+    },
+    {
+      "a": "claude-opus-5",
+      "b": "kimi-k3",
+      "errors": 4
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "glm-5.3-flash",
+      "errors": 3
+    },
+    {
+      "a": "gpt-5.6-sol",
+      "b": "gpt-6-astra",
+      "errors": 3
+    },
+    {
+      "a": "gemini-3.1-pro-preview",
+      "b": "gemini-3.8-flash",
+      "errors": 3
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "claude-opus-5",
+      "errors": 3
+    },
+    {
+      "a": "gpt-5.5",
+      "b": "gpt-6-astra",
+      "errors": 3
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "kimi-k3",
+      "errors": 3
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "kimi-k3",
+      "errors": 3
+    },
+    {
+      "a": "glm-5.3",
+      "b": "glm-5.3-flash",
+      "errors": 3
+    },
+    {
+      "a": "gpt-5.6-terra",
+      "b": "kimi-k3",
+      "errors": 2
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "qwen3.8-max",
+      "errors": 2
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "kimi-k3",
+      "errors": 2
+    },
+    {
+      "a": "gpt-6-astra",
+      "b": "qwen3.8-max",
+      "errors": 2
+    },
+    {
+      "a": "gpt-5.6-luna",
+      "b": "kimi-k3",
+      "errors": 2
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "gemini-3.8-flash",
+      "errors": 1
+    },
+    {
+      "a": "glm-5.3",
+      "b": "gpt-5.5",
+      "errors": 1
+    },
+    {
+      "a": "gpt-5.6-sol",
+      "b": "qwen3.8-max",
+      "errors": 1
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "gpt-6-astra",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-5",
+      "b": "gpt-5.5",
+      "errors": 1
+    },
+    {
+      "a": "gemini-3.8-flash",
+      "b": "kimi-k3",
+      "errors": 1
+    },
+    {
+      "a": "gemini-3.7-flash",
+      "b": "qwen3.8-max",
+      "errors": 1
+    },
+    {
+      "a": "claude-sonnet-5",
+      "b": "gemini-3.6-flash",
+      "errors": 1
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "gpt-5.6-sol",
+      "errors": 1
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "gpt-5.6-luna",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-5",
+      "b": "claude-sonnet-5",
+      "errors": 1
+    },
+    {
+      "a": "gemini-3.8-flash",
+      "b": "qwen3.8-max",
+      "errors": 1
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "gpt-5.6-sol",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "gemini-3.7-flash",
+      "errors": 1
+    },
+    {
+      "a": "glm-5.3-flash",
+      "b": "gpt-5.5",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "gpt-5.6-luna",
+      "errors": 1
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "qwen3.8-max",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "gemini-3.1-pro-preview",
+      "errors": 1
+    },
+    {
+      "a": "gpt-6-astra",
+      "b": "kimi-k3",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-4-6",
+      "b": "gpt-5.6-luna",
+      "errors": 1
+    },
+    {
+      "a": "gemini-3.8-flash",
+      "b": "glm-5.3",
+      "errors": 1
+    },
+    {
+      "a": "claude-opus-4-8",
+      "b": "qwen3.8-max",
+      "errors": 1
+    }
+  ],
+  "provider_confusions": [
+    {
+      "a": "Google",
+      "b": "Google",
+      "errors": 137
+    },
+    {
+      "a": "OpenAI",
+      "b": "OpenAI",
+      "errors": 136
+    },
+    {
+      "a": "Anthropic",
+      "b": "ZAI",
+      "errors": 97
+    },
+    {
+      "a": "Anthropic",
+      "b": "Anthropic",
+      "errors": 86
+    },
+    {
+      "a": "Moonshot AI",
+      "b": "OpenAI",
+      "errors": 35
+    },
+    {
+      "a": "OpenAI",
+      "b": "Qwen",
+      "errors": 28
+    },
+    {
+      "a": "Anthropic",
+      "b": "Moonshot AI",
+      "errors": 22
+    },
+    {
+      "a": "Moonshot AI",
+      "b": "ZAI",
+      "errors": 17
+    },
+    {
+      "a": "Anthropic",
+      "b": "Qwen",
+      "errors": 6
+    },
+    {
+      "a": "OpenAI",
+      "b": "ZAI",
+      "errors": 5
+    },
+    {
+      "a": "Moonshot AI",
+      "b": "Qwen",
+      "errors": 4
+    },
+    {
+      "a": "Anthropic",
+      "b": "Google",
+      "errors": 4
+    },
+    {
+      "a": "Anthropic",
+      "b": "OpenAI",
+      "errors": 4
+    },
+    {
+      "a": "ZAI",
+      "b": "ZAI",
+      "errors": 3
+    },
+    {
+      "a": "Qwen",
+      "b": "ZAI",
+      "errors": 2
+    },
+    {
+      "a": "Google",
+      "b": "Qwen",
+      "errors": 2
+    },
+    {
+      "a": "Google",
+      "b": "Moonshot AI",
+      "errors": 1
+    },
+    {
+      "a": "Google",
+      "b": "ZAI",
+      "errors": 1
+    }
+  ],
+  "split": "Development only. Candidate from frozen V1 proxy. Alternatives from its V62 proxy probabilities.",
+  "development_prompts": 120,
+  "matched_gpt_pilot": {
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "prompts": 1977,
+    "external_passages": 5931,
+    "prompts_by_source": {
+      "willrice/name-that-llm-openrouter-harvest": 997,
+      "arxitekton/ntl-claude-gen-v1": 980
+    },
+    "max_absolute_proxy_probability_gap": 0.1,
+    "routed": 83,
+    "changed": 42,
+    "corrected": 13,
+    "spoiled": 22,
+    "development_balanced_accuracy": 0.7224517584811703,
+    "net_correct_by_development_fold": [
+      -1,
+      -4,
+      -5,
+      -2,
+      3
+    ]
+  }
+}
